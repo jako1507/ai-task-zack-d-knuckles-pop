@@ -1,0 +1,20 @@
+{
+  "task_name": "ai-task-zack-d-knuckles-pop",
+  "summary_uz": "Zack D Films uslubida knakllanadigan burt haqida 3D qisqa videoni boshidan oxirigacha bajarish.",
+  "user_goal": "Create a Zack D Films style 3D explainer short titled 'Why Your Knuckles Pop 🤔', 9:16 aspect ratio, 1080x1920, 30 fps, H.264/AAC, about 20-30 seconds (~84 words narration). Use input archive input/zack-d-films-style.zip. Extract it to work/zack-kit/, copy kit contents to work/zack-film/. Install Node 22+, ffmpeg, Python 3.9+, Chromium/Chrome. Run npm install with CHROME_PATH and PUPPETEER_SKIP_DOWNLOAD=1 if system Chrome exists, then npm run setup. Generate narration autonomously via edge-tts (voice en-US-AndrewNeural, rate +8%) by setting story.json voice and emptying sound/own/, then run npm run voice to produce timeline.json, captions and sound/mix.wav at -14 LUFS. Write story.json with exactly 7 lines: 1 'This man just cracked his knuckles.' macroPush on knuckle; 2 'Deep inside the joint, pressure drops and a gap opens.' flip on joint; 3 'Dissolved gases rush into the empty space and form a bubble.' slowPush on bubble; 4 'The bubble collapses in a thousandth of a second.' reveal on joint with sfx crack at word 'collapses'; 5 'That tiny collapse makes the sharp pop you hear.' pullBack on hand; 6 'The gas needs about twenty minutes to dissolve back.' slowPush on knuckle; 7 'Until then, the same knuckles stay quiet.' orbit on hand. Write film.js using bundled models only: load man A with shirt '#b8322a' and hair '#d8b46a', add table at z=-0.5, define knuckle/joint/bubble subjects, animate joint gap/bubble/burst via film.k in pure film.act(t), register film.contact for any hand-object touch. Run gates in order: npm run stills (fix until every still is right), npm run sheet (inspect out/sheet.jpg), npm run pencheck (must print PENCHECK PASS), npm run bench (read estimate). Render with npm run cloud (720x1280, 2 sub-frames, upscale to 1080x1920, jobs=2, out/final.mp4) in background with long timeout, polling until finished. Run npm run check (must print ALL GATES PASS). Verify with ffprobe: 30 fps, 9:16, audio present, loudness -14 LUFS ±1, no flash frames. Copy verified out/final.mp4 to root output/final.mp4. Keep intermediates in work/, deliver one clean final file.",
+  "agreed_plan": "1. unzip input/zack-d-films-style.zip -d work/zack-kit/ && cp -R work/zack-kit/zack-d-films-style/kit/. work/zack-film/ && cd work/zack-film. 2. Install deps: apt-get update && apt-get install -y ffmpeg python3 python3-venv chromium-browser; install Node 22+ via nodesource if apt node is too old. 3. CHROME_PATH=$(which chromium || which google-chrome) PUPPETEER_SKIP_DOWNLOAD=1 npm install && npm run setup. 4. Create story.json (title, captions true, voice en-US-AndrewNeural, rate +8%, sfx true, 7 lines above). Empty sound/own/ so edge-tts generates voice. Run npm run voice. 5. Write film.js: loadMan('A',{shirt:'#b8322a',hair:'#d8b46a'}), makeTable, film.subject for knuckle/joint/bubble, station(0) joint model, film.act(t) pure function driven by film.line/film.k/film.word, film.contact for hand contacts. 6. npm run stills; inspect all stills; fix film.js/story.json until every shot is right. 7. npm run sheet; inspect out/sheet.jpg. 8. npm run pencheck; must PENCHECK PASS; fix contacts if needed. 9. npm run bench; note estimate. 10. Run npm run cloud in background with long timeout; poll output until out/final.mp4 exists. 11. npm run check; ALL GATES PASS. 12. ffprobe output/final.mp4 for 1080x1920, 30fps, audio, -14 LUFS ±1. 13. mkdir -p output && cp out/final.mp4 output/final.mp4. Use all 4 CPU cores where possible, intermediates in work/, single deliverable output/final.mp4.",
+  "ai_provider": "openai",
+  "ai_base_url": "https://openrouter.ai/api/v1",
+  "model_name": "nvidia/nemotron-3.5-super-vl:free",
+  "max_iterations": 35,
+  "expected_inputs": [
+    "zack-d-films-style.zip"
+  ],
+  "chunked_files": [
+    {
+      "name": "zack-d-films-style.zip",
+      "chunkPrefix": "input/chunks/zack-d-films-style.zip.part",
+      "totalChunks": 7
+    }
+  ]
+}
